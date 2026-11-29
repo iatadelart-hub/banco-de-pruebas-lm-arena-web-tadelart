@@ -87,7 +87,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const updateScrollytelling = () => {
       const containerTop = scrollyContainer.offsetTop;
       const containerHeight = scrollyContainer.offsetHeight;
-      const viewHeight = window.innerHeight;
+      // Altura de una diapositiva calculada desde el contenedor (estable), NO window.innerHeight:
+      // en el móvil innerHeight cambia cuando la barra del navegador aparece/desaparece al hacer
+      // scroll, y eso movía el progreso y cambiaba la diapositiva de golpe (los saltos).
+      const viewHeight = containerHeight / numSlides;
       const scrollTop = window.scrollY;
 
       const scrollRange = containerHeight - viewHeight;

@@ -114,17 +114,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const containerHeight = scrollyContainer.offsetHeight;
       const scrollTop = window.scrollY;
 
-      // Cada diapositiva ocupa containerHeight / numSlides de recorrido:
+      // Cada diapositiva ocupa containerHeight / (numSlides + 1) de recorrido:
       // los límites no dependen de la altura de la ventana, así que la
       // barra del navegador ya no mueve el cambio de diapositiva.
+      // Son numSlides + 1 tramos: la última diapositiva queda activa en los
+      // dos últimos tramos, así se ve entera una pantalla completa antes de
+      // que la página siga bajando.
       if (containerHeight <= 0) return;
 
       // Calculate relative progress (0 to 1) inside scrollytelling container
       let progress = (scrollTop - containerTop) / containerHeight;
       progress = Math.max(0, Math.min(1, progress));
 
-      // Determine active slide index
-      let activeIndex = Math.floor(progress * numSlides);
+      // Determine active slide index (la última se mantiene en el tramo final)
+      let activeIndex = Math.floor(progress * (numSlides + 1));
       if (activeIndex >= numSlides) activeIndex = numSlides - 1;
 
       slides.forEach((slide, idx) => {
@@ -132,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
           slide.classList.add('active');
           
           // Apply extra physical movement on-scroll internally to make it dynamic
-          const slideProgress = (progress * numSlides) - idx; // 0 to 1 within this slide
+          const slideProgress = Math.max(0, Math.min(1, (progress * (numSlides + 1)) - idx)); // 0 to 1 within this slide
           const content = slide.querySelector('.slide-content');
           
           // Subtle zoom effect on scroll for a premium feel, avoiding any spatial displacement

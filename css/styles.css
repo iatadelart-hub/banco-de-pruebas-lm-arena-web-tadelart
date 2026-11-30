@@ -27,6 +27,7 @@
 }
 
 html {
+  scroll-behavior: smooth;
   font-family: var(--font-text);
   color: var(--text-dark);
   background-color: var(--bg-light);
@@ -254,7 +255,6 @@ header.scrolled .logo-container img {
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100lvh; /* tamaño GRANDE fijo: el hero nunca cambia cuando aparece/desaparece la barra del navegador, así la página no salta; cubre siempre la pantalla (sin franja) */
   width: 100%;
   overflow: hidden;
 }

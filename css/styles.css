@@ -508,6 +508,12 @@ section {
   .grid-container {
     grid-template-columns: repeat(3, 1fr);
   }
+  /* "Explora Más" en Nosotros solo tiene 2 tarjetas: con 3 columnas
+     quedaba un hueco vacío a la derecha en PC. Con 2 columnas iguales
+     las dos tarjetas llenan todo el ancho, una a cada lado. */
+  .grid-container.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 .card {
   border: 1px solid rgba(0, 0, 0, 0.08);

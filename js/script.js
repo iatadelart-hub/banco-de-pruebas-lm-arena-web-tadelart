@@ -84,6 +84,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const slides = scrollyContainer.querySelectorAll('.scrolly-slide');
     const numSlides = slides.length;
 
+    /* CONGELAR EL CONTENEDOR EN PÍXELES (anti-saltos Firefox iOS):
+       Firefox iOS redimensiona el VIEWPORT DE LAYOUT con su barra, así que
+       vh/svh/lvh miden todos lo mismo y cambian con ella: el contenedor
+       400svh cambia ~368 px de golpe y la página salta. En Safari el layout
+       no se toca y por eso no salta. Congelando el contenedor en px una sola
+       vez al cargar, nada cambia de tamaño con la barra y el bucle muere.
+       El héroe (.scrolly-sticky) se deja en 100lvh: llena el viewport
+       visible y que cambie con la barra está bien, porque no mueve nada
+       debajo del contenedor. Solo se recalcula si cambia el ANCHO
+       (giro de pantalla); un cambio solo de altura (la barra) se ignora. */
+    let lastWidth = document.documentElement.clientWidth;
+    const lockScrollyHeights = () => {
+      scrollyContainer.style.height = '';
+      const h = Math.round(scrollyContainer.getBoundingClientRect().height);
+      if (h > 0) scrollyContainer.style.height = h + 'px';
+    };
+    lockScrollyHeights();
+    let lockRaf = null;
+    window.addEventListener('resize', () => {
+      if (document.documentElement.clientWidth === lastWidth) return; // solo cambia la altura (barra) -> ignorar
+      lastWidth = document.documentElement.clientWidth;
+      cancelAnimationFrame(lockRaf);
+      lockRaf = requestAnimationFrame(() => requestAnimationFrame(lockScrollyHeights));
+    }, { passive: true });
+
     const updateScrollytelling = () => {
       const containerTop = scrollyContainer.offsetTop;
       const containerHeight = scrollyContainer.offsetHeight;

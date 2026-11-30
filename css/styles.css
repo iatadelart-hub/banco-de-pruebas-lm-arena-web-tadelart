@@ -254,7 +254,7 @@ header.scrolled .logo-container img {
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100dvh; /* llena siempre la pantalla visible (como antes, sin franja oscura); el contenedor es el que lleva svh y no se mueve, así la página no salta */
+  height: 100lvh; /* tamaño GRANDE fijo: el hero nunca cambia cuando aparece/desaparece la barra del navegador, así la página no salta; cubre siempre la pantalla (sin franja) */
   width: 100%;
   overflow: hidden;
 }

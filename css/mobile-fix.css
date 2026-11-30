@@ -156,7 +156,7 @@ body.menu-open::before {
    ===================================================== */
 @media (max-width: 768px) {
   /* Sin scroll lateral: todo el contenido queda centrado en la pantalla */
-  html, body { overflow-x: hidden; overflow-x: clip; }
+  body { overflow-x: clip; }
 
   /* Foto de "Nuestra Historia" y resto de columnas con foto en .contact-grid */
   /* CAUSA REAL (29-11, medida con un render a 393px): la columna 1fr del

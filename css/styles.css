@@ -27,7 +27,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* sin scroll-behavior: smooth — la corrección del navegador no debe animarse */
   font-family: var(--font-text);
   color: var(--text-dark);
   background-color: var(--bg-light);
@@ -254,7 +254,8 @@ header.scrolled .logo-container img {
 .scrolly-sticky {
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 100vh; /* fallback */
+  height: 100lvh; /* altura grande fija: no cambia con la barra del navegador */
   width: 100%;
   overflow: hidden;
 }

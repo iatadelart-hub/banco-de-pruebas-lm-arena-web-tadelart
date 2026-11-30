@@ -245,17 +245,25 @@ header.scrolled .logo-container img {
   box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
 }
 
-/* SCROLLYTELLING CONTAINER */
+/* SCROLLYTELLING CONTAINER: la altura vive aquí (no inline) para que el JS
+   pueda congelarla en px. Sin JS, el svh es el fallback. */
 .scrolly-container {
   position: relative;
   width: 100%;
+  height: 400vh;
+  height: 400svh;
   background-color: var(--bg-dark);
+}
+/* Nosotros y servicios: 3 diapositivas */
+.scrolly-container--3 {
+  height: 300vh;
+  height: 300svh;
 }
 .scrolly-sticky {
   position: sticky;
   top: 0;
   height: 100vh; /* fallback */
-  height: 100lvh; /* altura grande fija: no cambia con la barra del navegador */
+  height: 100lvh; /* llena el viewport visible; SÍ cambia con la barra en Firefox y está bien: el que no debe cambiar es el contenedor */
   width: 100%;
   overflow: hidden;
 }

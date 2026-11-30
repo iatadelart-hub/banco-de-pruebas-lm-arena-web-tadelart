@@ -246,18 +246,20 @@ header.scrolled .logo-container img {
 }
 
 /* SCROLLYTELLING CONTAINER: la altura vive aquí (no inline) para que el JS
-   pueda congelarla en px. Sin JS, el svh es el fallback. */
+   pueda congelarla en px. Sin JS, el svh es el fallback.
+   Son numSlides + 1 pantallas: la última diapositiva se queda fija una
+   pantalla entera antes de que la página siga bajando. */
 .scrolly-container {
   position: relative;
   width: 100%;
-  height: 400vh;
-  height: 400svh;
+  height: 500vh;
+  height: 500svh;
   background-color: var(--bg-dark);
 }
-/* Nosotros y servicios: 3 diapositivas */
+/* Nosotros y servicios: 3 diapositivas + 1 pantalla de espera = 4 */
 .scrolly-container--3 {
-  height: 300vh;
-  height: 300svh;
+  height: 400vh;
+  height: 400svh;
 }
 .scrolly-sticky {
   position: sticky;

@@ -87,14 +87,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const updateScrollytelling = () => {
       const containerTop = scrollyContainer.offsetTop;
       const containerHeight = scrollyContainer.offsetHeight;
-      const viewHeight = window.innerHeight;
       const scrollTop = window.scrollY;
 
-      const scrollRange = containerHeight - viewHeight;
-      if (scrollRange <= 0) return;
+      // Cada diapositiva ocupa containerHeight / numSlides de recorrido:
+      // los límites no dependen de la altura de la ventana, así que la
+      // barra del navegador ya no mueve el cambio de diapositiva.
+      if (containerHeight <= 0) return;
 
       // Calculate relative progress (0 to 1) inside scrollytelling container
-      let progress = (scrollTop - containerTop) / scrollRange;
+      let progress = (scrollTop - containerTop) / containerHeight;
       progress = Math.max(0, Math.min(1, progress));
 
       // Determine active slide index
